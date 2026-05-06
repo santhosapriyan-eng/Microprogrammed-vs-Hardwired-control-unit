@@ -56,3 +56,44 @@ Open `index.html` in any modern web browser to view the project.
 - FontAwesome Icons
 
 ## 📁 File Structure
+
+┌─────────────────────────────────────────────────────────────┐
+│ USER INTERFACE LAYER │
+│ (Web Dashboard / Mobile App) │
+└─────────────────────────┬───────────────────────────────────┘
+│ HTTPS/WebSocket
+┌─────────────────────────▼───────────────────────────────────┐
+│ CLOUD PLATFORM │
+│ (Data Storage & Processing) │
+└─────────────────────────┬───────────────────────────────────┘
+│ WiFi
+┌─────────────────────────▼───────────────────────────────────┐
+│ SEMANTIC LAYER │
+│ (JSON Format Conversion & Mapping) │
+└─────────────────────────┬───────────────────────────────────┘
+│
+┌─────────────────────────▼───────────────────────────────────┐
+│ EDGE LAYER │
+│ (Arduino UNO R4 WiFi) │
+└─────────────┬──────────────┬──────────────┬─────────────────┘
+│ │ │
+┌─────────▼───┐ ┌───────▼────┐ ┌─────▼──────┐
+│ Ultra Sonic │ │ IR Sensor │ │ LED │
+│ Sensor │ │ │ │ / Servo │
+└─────────────┘ └────────────┘ └────────────┘
+
+
+
+## 📝 Semantic Data Format (JSON)
+
+```json
+{
+  "device_id": "sensor_01",
+  "device_type": "ultrasonic",
+  "timestamp": "2026-04-11T10:30:00Z",
+  "data": {
+    "distance_cm": 25.4,
+    "status": "active"
+  },
+  "unit": "metric"
+}
